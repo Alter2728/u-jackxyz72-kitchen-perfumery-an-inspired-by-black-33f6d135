@@ -51,9 +51,18 @@ LINES = [
 ENTRY = "\n".join(LINES)
 
 
+FRAGRANCE_G = [1.35, 1.05, 0.60, 0.45, 0.30, 0.15, 0.30, 0.30]
+ETHANOL_G = 25.50
+
+
 def check(text: str) -> None:
     assert 1 <= len(text) <= 1000, f"gate: {len(text)} chars"
     assert text == text.strip() and text.strip()
+    # The recipe's arithmetic, re-proved on every run: 4.50 g of
+    # fragrance in 25.50 g of ethanol is a 30 g batch at 15%.
+    assert abs(sum(FRAGRANCE_G) - 4.50) < 1e-9
+    assert abs(sum(FRAGRANCE_G) + ETHANOL_G - 30.00) < 1e-9
+    assert abs(sum(FRAGRANCE_G) / 30.00 - 0.15) < 1e-9
 
 
 def main() -> None:
